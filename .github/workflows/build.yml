@@ -1,0 +1,42 @@
+name: build-windows
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ "v*" ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+
+      - name: Run link parser tests
+        run: python tests/test_links.py
+
+      - name: Build exe
+        run: |
+          pyinstaller --noconfirm --clean --onefile --noconsole `
+            --name "DSH419抖音采集工具2026" `
+            --icon src\dsh419.ico --add-data "src\dsh419.ico;." `
+            --version-file version_info.txt `
+            --distpath dist --workpath build --specpath build src\gui.py
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: DSH419-douyin-collector-windows
+          path: dist/DSH419抖音采集工具2026.exe
+          if-no-files-found: error

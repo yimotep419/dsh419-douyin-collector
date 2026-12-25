@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Build / runtime / release output
+build/
+build2/
+dist/
+release/
+runtime/
+*.spec
+
+# Local app data / secrets
+config/cookies.json
+.cookies.json
+config.yml
+ui_state.json
+data/
+logs/
+tmp/
+作品保存/
+*.db
+*.sqlite3
+download_manifest.jsonl
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

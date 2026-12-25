@@ -1,0 +1,33 @@
+VSVersionInfo(
+  ffi=FixedFileInfo(
+    filevers=(2026, 12, 25, 0),
+    prodvers=(2026, 12, 25, 0),
+    mask=0x3f,
+    flags=0x0,
+    OS=0x40004,
+    fileType=0x1,
+    subtype=0x0,
+    date=(0, 0)
+  ),
+  kids=[
+    StringFileInfo(
+      [
+        StringTable(
+          '080404b0',
+          [
+            StringStruct('CompanyName', 'DSH419'),
+            StringStruct('FileDescription', 'DSH419 抖音采集工具 2026'),
+            StringStruct('FileVersion', '2026.12.25'),
+            StringStruct('InternalName', 'DSH419DouyinCollector'),
+            StringStruct('LegalCopyright', 'Copyright (c) 2026 DSH419'),
+            StringStruct('OriginalFilename', 'DSH419抖音采集工具2026.exe'),
+            StringStruct('ProductName', 'DSH419 抖音采集工具 2026'),
+            StringStruct('ProductVersion', '2026.12'),
+            StringStruct('Comments', 'Author: DSH419 | https://github.com/yimotep419')
+          ]
+        )
+      ]
+    ),
+    VarFileInfo([VarStruct('Translation', [2052, 1200])])
+  ]
+)
