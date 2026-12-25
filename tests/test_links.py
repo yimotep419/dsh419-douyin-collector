@@ -6,6 +6,12 @@ Author: DSH419 · https://github.com/yimotep419
 import sys
 import os
 
+# Windows CI（英文系统 cp1252 控制台）也需要正常输出中文
+try:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+except Exception:
+    pass
+
 _HERE = os.path.dirname(os.path.abspath(__file__))
 for _cand in (_HERE, os.path.join(_HERE, "src"), os.path.join(_HERE, "..", "src")):
     if os.path.exists(os.path.join(_cand, "douyin_links.py")):
